@@ -71,6 +71,3 @@ function c() {
     document.getElementsByClassName("controlPanelBox")[0].style.display = "none";
     document.getElementsByClassName("black")[0].style.display = "none";
 }
-
-
-controlPanel()
