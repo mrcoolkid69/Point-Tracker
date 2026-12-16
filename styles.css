@@ -1,0 +1,227 @@
+body {
+    margin: 0;
+    background-color: #1a4bec;
+}
+
+/* Top */
+
+header {
+    background-color: #1b75eb;
+    position: relative;
+    color: #fff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.settings-icon {
+    position: absolute;
+    top: 0px;
+    right: 10px;
+    cursor: pointer;
+    width: 80px;
+}
+
+
+/* Player Boxes */
+
+.container {
+    width: 60vw;
+    margin: auto;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 20px;
+    height: fit-content;
+    margin-top: 50px;
+}
+
+.player {
+    background-color: #0fa7ee;
+    background-image: linear-gradient(to bottom right, #0fa7ee, #0179b1);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 6px black;
+    width: 10vw;
+    height: 200px;
+    transition: 0.3s;
+}
+
+.player:hover {
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 12px black;
+}
+
+.player h2 {
+    font-size: 30px;
+}
+
+.score {
+    text-align: center;
+    margin: 0;
+    margin-bottom: 10px;
+    ;
+    font-weight: bold;
+    font-size: 50px;
+}
+
+.buttons {
+    display: flex;
+
+}
+
+.buttons button {
+    padding: 5px;
+    font-size: 25px;
+    border-radius: 10px;
+    width: 30%;
+    margin: auto;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+.buttons button:hover {
+    transform: translateY(-4px);
+    box-shadow: 2px 2px 5px black;
+}
+
+.buttons button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+
+.increment {
+    background-color: green;
+}
+
+
+.decrement {
+    background-color: #c70000;
+}
+
+
+/* Control Panel */
+
+.controlPanelHead {
+    color: black;
+
+}
+
+.closeBtn {
+    position: absolute;
+    cursor: pointer;
+    bottom: 25px;
+    left: calc(50% - (25%/2));
+    width: 25%;
+    border-radius: 12px;
+    padding: 10px;
+    border: #1a4bec 2px solid;
+    font-size: 20px;
+    background-color: #cbffff;
+    transition: 0.3s;
+    color: black;
+}
+
+.closeBtn:hover {
+    transform: translateY(-4px);
+    box-shadow: 4px 4px 8px black;
+}
+
+.playerListBox {
+    margin: auto;
+    width: 80%;
+
+    height: auto;
+    min-height: 15%;
+    max-height: 35%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #007bff #e4e6eb00;
+
+}
+
+#playerList {
+    font-size: large;
+
+}
+
+#playerList li {
+    margin-left: -30px;
+    list-style-type: none;
+    word-break: break-all;
+
+}
+
+.removePlayer {
+    opacity: 0;
+    color: red;
+    cursor: pointer;
+}
+
+.removePlayer:hover {
+    opacity: 1;
+}
+
+.newPlayerInput {
+    border-radius: 6px;
+    border: none;
+    padding: 2px;
+    transition: 0.3s;
+}
+
+.newPlayerInput:focus {
+    outline: none;
+    box-shadow: 2px 2px 2px black;
+}
+
+.newPlayerBtn {
+    display: block;
+    margin: 10px auto;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    padding: 2px 6px;
+    transition: 0.3s;
+}
+
+.newPlayerBtn:hover {
+    transform: translateY(-4px);
+    box-shadow: 4px 4px 6px black;
+}
+
+.newPlayerBtn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ///////////////////////////// */
+
+.controlPanelBox {
+    color: black;
+    position: fixed;
+    width: 25%;
+    height: 80%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #bfbfbf;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    border-radius: 8px;
+    margin: auto;
+    display: none;
+    text-align: center;
+}
+
+.black {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 8888;
+    display: none;
+}
