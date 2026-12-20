@@ -137,4 +137,3 @@ function c() {
     
     loadPlayerBoxes();
 }
-
