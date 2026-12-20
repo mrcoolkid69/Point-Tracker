@@ -1,14 +1,37 @@
-let playerCount = 0;
-const players = [];
+let playerCount = 4;
+// const players = [];
+const players = [
+    {
+        "name": "Bob",
+        "id": 1,
+        "score": 0,
+    },
+    {
+        "name": "Bob 2",
+        "id": 2,
+        "score": 0,
+    },
+    {
+        "name": "Bob 3",
+        "id": 3,
+        "score": 0, 
+    },
+    {
+        "name": "Bob 5",
+        "id": 4,
+        "score": 0,
+    }
+];
+
+
 const playerImgLoadList = [];
-let pointValue = 0;
+let pointValue = 1;
 
 
 function Player(name) {
     this.name = name,
         this.id = playerCount,
-        this.score = 0,
-        this.img = null
+        this.score = 0
 }
 
 function addPlayer() {
@@ -137,3 +160,5 @@ function c() {
     
     loadPlayerBoxes();
 }
+
+loadPlayerBoxes();
