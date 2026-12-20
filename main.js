@@ -122,13 +122,19 @@ function controlPanel() {
 }
 
 function c() {
-    console.log("closing");
-    document.getElementsByClassName("controlPanelBox")[0].style.display = "none";
-    document.getElementsByClassName("black")[0].style.display = "none";
     pointValue = document.getElementById("pointValueInput").valueAsNumber || 0;
     if (pointValue == NaN) {
         pointValue = 1;
+    }else if(pointValue < 0){
+        pointValue = 0;
+        alert("The point value cannot be less than 0");
+        return;
     }
+    console.log("closing");
+    document.getElementsByClassName("controlPanelBox")[0].style.display = "none";
+    document.getElementsByClassName("black")[0].style.display = "none";
+    
+    
     loadPlayerBoxes();
 }
 
