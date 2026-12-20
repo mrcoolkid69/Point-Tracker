@@ -13,6 +13,11 @@ header {
     text-align: center;
 }
 
+header h1{
+    font-size:50px;
+    margin:10px;
+}
+
 .settings-icon {
     position: absolute;
     top: 0px;
