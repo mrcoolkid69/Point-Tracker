@@ -1,14 +1,16 @@
 let playerCount = 0;
 const players = [];
+let gameTitle = "Point Tracker";
+
+
 const playerImgLoadList = [];
-let pointValue = 0;
+let pointValue = 1;
 
 
 function Player(name) {
     this.name = name,
         this.id = playerCount,
-        this.score = 0,
-        this.img = null
+        this.score = 0
 }
 
 function addPlayer() {
@@ -99,6 +101,9 @@ function controlPanel() {
     document.getElementsByClassName("controlPanelBox")[0].innerHTML = `
     <h1 class = "controlPanelHead">Control Panel</h1>
     <br>
+    <h2>Game Name</h2>
+    <input id = "nameTitle" type = "text" class = "newPlayerInput" value = "${gameTitle}">
+    <br>
     <h2>Player List</h2>
     <div class = "playerListBox">
         <ul id = "playerList"></ul>
@@ -116,13 +121,16 @@ function controlPanel() {
    <button class = "closeBtn" onclick = "c()">Close</button>
      `;
 
-    document.getElementById("newPlayer").addEventListener("click", addPlayer)
+    document.getElementById("newPlayer").addEventListener("click", addPlayer);
     loadPlayers();
 
 }
 
+
 function c() {
     pointValue = document.getElementById("pointValueInput").valueAsNumber || 0;
+    gameTitle = document.getElementById("nameTitle").value;
+    document.getElementById("siteTitle").innerText = gameTitle;
     if (pointValue == NaN) {
         pointValue = 1;
     }else if(pointValue < 0){
@@ -133,7 +141,10 @@ function c() {
     console.log("closing");
     document.getElementsByClassName("controlPanelBox")[0].style.display = "none";
     document.getElementsByClassName("black")[0].style.display = "none";
+
     
     
     loadPlayerBoxes();
 }
+
+loadPlayerBoxes();
