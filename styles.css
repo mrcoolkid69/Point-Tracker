@@ -41,7 +41,7 @@ header {
     border-radius: 10px;
     box-shadow: 2px 2px 6px black;
     width: 10vw;
-    height: 200px;
+    height: 250px;
     transition: 0.3s;
 }
 
@@ -131,7 +131,6 @@ header {
 .playerListBox {
     margin: auto;
     width: 80%;
-
     height: auto;
     min-height: 15%;
     max-height: 35%;
@@ -162,6 +161,7 @@ header {
 .removePlayer:hover {
     opacity: 1;
 }
+
 
 .newPlayerInput {
     border-radius: 6px;
@@ -194,6 +194,8 @@ header {
     transform: translateY(0);
     box-shadow: none;
 }
+
+
 
 /* ///////////////////////////// */
 
