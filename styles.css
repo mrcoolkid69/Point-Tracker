@@ -271,3 +271,22 @@ header h1{
 
     
 }
+
+@media screen and (max-height: 800px) {
+    .closeBtn{
+        position: relative;
+        display: block;
+        margin: auto;
+        left: auto;  
+        bottom: 0;
+        margin-top:15px; 
+    }
+    .controlPanelBox{
+        height: 96vh;
+    } 
+    .playerListBox{
+        height: fit-content;
+        max-height: 10%;
+        min-height: 5%;
+    }
+}  

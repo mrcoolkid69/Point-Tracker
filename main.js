@@ -117,9 +117,9 @@ function controlPanel() {
 
     <h2>Point Value</h2>
     <input value = "${pointValue}" class = "newPlayerInput" id = "pointValueInput" type = "number">
-    
+    <br> 
    <button class = "closeBtn" onclick = "c()">Close</button>
-     `;
+     `; 
 
     document.getElementById("newPlayer").addEventListener("click", addPlayer);
     loadPlayers();
@@ -147,4 +147,5 @@ function c() {
     loadPlayerBoxes();
 }
 
-loadPlayerBoxes();
+
+controlPanel();
