@@ -148,3 +148,8 @@ function c() {
 }
 
 
+// Prevents unsaved stuff
+window.addEventListener('beforeunload', (e) => {
+    e.preventDefault();
+
+});
