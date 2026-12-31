@@ -1,9 +1,7 @@
 let playerCount = 0;
 const players = [];
 let gameTitle = "Point Tracker";
-
-
-const playerImgLoadList = [];
+let sorted = false;
 let pointValue = 1;
 
 
@@ -57,31 +55,41 @@ function removePlayer(id) {
 
 function loadPlayerBoxes() {
     const playerBox = document.getElementById("playerContainer");
+    let playerInfo
     playerBox.innerHTML = "";
+    if(sorted){
+         playerInfo = [...players].sort((a, b) => b.score - a.score);
+    }else{
+        playerInfo = players;
+    }
+     
+    
     for (let i = 0; i < playerCount; i++) {
-        if (players[i] == undefined) {
-            continue;
+        if (playerInfo[i] == undefined) {
+            continue; 
         }
         playerBox.innerHTML += `
         <div class="player">
-            <h2>${players[i].name}</h2>
-            <div class="score" id="player${players[i].id}-score">${players[i].score}</div>
+            <h2>${playerInfo[i].name}</h2>
+            <div class="score" id="player${playerInfo[i].id}-score">${playerInfo[i].score}</div>
             <div class="buttons">
-                <button onclick = "increaseScore(${players[i].id})" class="increment" >+${pointValue}</button>
-                <button onclick = "decreaseScore(${players[i].id})" class="decrement">-${pointValue}</button>
+                <button onclick = "increaseScore(${playerInfo[i].id})" class="increment" >+${pointValue}</button>
+                <button onclick = "decreaseScore(${playerInfo[i].id})" class="decrement">-${pointValue}</button>
             </div>
         </div>
-    `
+    ` 
 
     }
-
+ 
 }
 
 function increaseScore(id) {
     const scorePlayerId = document.getElementById(`player${id}-score`);
     const index = players.findIndex(u => u.id === id);
+
     players[index].score += pointValue;
     scorePlayerId.innerText = players[index].score;
+    loadPlayerBoxes();
 }
 
 function decreaseScore(id) {
@@ -89,6 +97,7 @@ function decreaseScore(id) {
     const index = players.findIndex(u => u.id === id);
     players[index].score -= pointValue;
     scorePlayerId.innerText = players[index].score;
+    loadPlayerBoxes();
 }
 
 
@@ -117,15 +126,28 @@ function controlPanel() {
 
     <h2>Point Value</h2>
     <input value = "${pointValue}" class = "newPlayerInput" id = "pointValueInput" type = "number">
-    <br> 
+    <br>
+    <button class = "rankBtn" id = "rankBtn" onclick = "rankToggle()">Rank</button> 
+   
    <button class = "closeBtn" onclick = "c()">Close</button>
-     `; 
+     `;
 
     document.getElementById("newPlayer").addEventListener("click", addPlayer);
+
     loadPlayers();
 
 }
 
+function rankToggle(){
+    const rankBtn = document.getElementById("rankBtn");
+    if(sorted){
+        rankBtn.style.backgroundColor = "red";
+        sorted = false;
+    }else{
+        rankBtn.style.backgroundColor = "green";
+        sorted = true;
+    }
+}
 
 function c() {
     pointValue = document.getElementById("pointValueInput").valueAsNumber || 0;
@@ -133,7 +155,7 @@ function c() {
     document.getElementById("siteTitle").innerText = gameTitle;
     if (pointValue == NaN) {
         pointValue = 1;
-    }else if(pointValue < 0){
+    } else if (pointValue < 0) {
         pointValue = 0;
         alert("The point value cannot be less than 0");
         return;
@@ -142,14 +164,18 @@ function c() {
     document.getElementsByClassName("controlPanelBox")[0].style.display = "none";
     document.getElementsByClassName("black")[0].style.display = "none";
 
-    
-    
+
+
     loadPlayerBoxes();
 }
 
+loadPlayerBoxes();
 
 // Prevents unsaved stuff
+/*
 window.addEventListener('beforeunload', (e) => {
     e.preventDefault();
 
 });
+
+*/
