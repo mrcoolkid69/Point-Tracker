@@ -169,13 +169,11 @@ function c() {
     loadPlayerBoxes();
 }
 
-loadPlayerBoxes();
 
 // Prevents unsaved stuff
-/*
+
 window.addEventListener('beforeunload', (e) => {
     e.preventDefault();
 
 });
 
-*/
